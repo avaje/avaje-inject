@@ -13,7 +13,7 @@
 
   <properties>
     <jupiter.version>5.13.4</jupiter.version>
-    <mockito.version>5.24.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
   </properties>
 
   <dependencies>
