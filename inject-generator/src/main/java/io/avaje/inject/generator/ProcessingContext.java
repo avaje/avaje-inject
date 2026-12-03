@@ -39,6 +39,7 @@ import javax.tools.StandardLocation;
 final class ProcessingContext {
 
   private static final String EVENTS_SPI = "io.avaje.inject.events.spi.ObserverManagerPlugin";
+  private static final String HTTP_REQUEST_FACTORY_WRITER = "io/avaje/http/generator/core/RequestFactoryWriter.class";
   private static final ThreadLocal<Ctx> CTX = ThreadLocal.withInitial(Ctx::new);
   // the avaje provides maven plugin provides these after compilation when applicable
   private static final Set<String> AVAJE_PROVIDED_PLUGIN =
@@ -60,6 +61,7 @@ final class ProcessingContext {
     private final Set<String> aspectClasses = new TreeSet<>();
     private final Map<String, String> importedComponentPkg = new HashMap<>();
     private final boolean hasProvidesPlugin = hasProvidesPlugin();
+    private final boolean httpRequestFactory = hasHttpRequestFactory();
     private final AllScopes scopes = new AllScopes();
     private boolean processingOver;
     private boolean strictWiring;
@@ -72,6 +74,10 @@ final class ProcessingContext {
       providedTypes.addAll(moduleFileProvided);
     }
 
+    private static boolean hasHttpRequestFactory() {
+      return ProcessingContext.class.getClassLoader().getResource(HTTP_REQUEST_FACTORY_WRITER) != null;
+    }
+
     private static boolean hasProvidesPlugin() {
       try {
         return APContext.getBuildResource("avaje-plugin-exists.txt").toFile().exists();
@@ -79,6 +85,10 @@ final class ProcessingContext {
         return false;
       }
     }
+  }
+
+  static boolean httpRequestFactory() {
+    return CTX.get().httpRequestFactory;
   }
 
   static void registerProvidedTypes(Set<String> moduleFileProvided) {
