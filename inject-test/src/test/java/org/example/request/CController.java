@@ -1,15 +1,15 @@
 package org.example.request;
 
-import io.avaje.http.api.Controller;
 import io.helidon.webserver.http.ServerRequest;
 import io.helidon.webserver.http.ServerResponse;
+import jakarta.inject.Singleton;
 import org.example.generic.MyObj;
 import org.example.generic.ReadService;
 
 /**
  * Controller with request scoped dependencies and generic parameter.
  */
-@Controller
+@Singleton
 public class CController {
 
   final ReadService<MyObj, Integer> readService;

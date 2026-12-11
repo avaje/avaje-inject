@@ -389,6 +389,13 @@ final class ScopeInfo {
       return;
     }
     var reader = new BeanReader(typeElement, factory, importedComponent).read();
+    if (reader.isRequestScopedController()
+        && ControllerPrism.isPresent(typeElement)
+        && ProcessingContext.httpRequestFactory()) {
+      // avaje-http generates the $RequestFactory for request scoped controllers
+      logNote("skipping request scoped controller %s", typeElement);
+      return;
+    }
     if (reader.isDelayed() && ProcessingContext.delayUntilNextRound(typeElement)) {
       readBeans.remove(typeElement.toString());
     } else {
