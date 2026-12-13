@@ -168,6 +168,11 @@
               <artifactId>avaje-inject-generator</artifactId>
               <version>${project.version}</version>
             </path>
+            <path>
+              <groupId>io.avaje</groupId>
+              <artifactId>avaje-http-jex-generator</artifactId>
+              <version>3.12.1</version>
+            </path>
           </annotationProcessorPaths>
         </configuration>
       </plugin>

@@ -1,12 +1,10 @@
 package org.example.request;
 
-
-import io.avaje.http.api.Controller;
 import io.javalin.http.Context;
-
 import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 
-@Controller
+@Singleton
 public class AController {
 
   @Inject
