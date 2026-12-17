@@ -41,9 +41,9 @@ jobs:
         path: |
           ~/.m2/repository
           !~/.m2/repository/io/avaje
-        key: ea-stable-${{ env.cache-name }}-${{ hashFiles('**/pom.xml') }}
+        key: ${{ env.cache-name }}-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
         restore-keys: |
-          ea-stable-${{ env.cache-name }}-
+          ${{ env.cache-name }}-${{ runner.os }}-
     - name: Maven version
       run: mvn --version
     - name: Build with Maven
