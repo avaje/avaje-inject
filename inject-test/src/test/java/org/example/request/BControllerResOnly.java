@@ -1,7 +1,7 @@
 package org.example.request;
 
-import io.avaje.http.api.Controller;
 import io.helidon.webserver.http.ServerResponse;
+import jakarta.inject.Singleton;
 
 /**
  * Controller with request scoped dependencies (request and response).
@@ -9,7 +9,7 @@ import io.helidon.webserver.http.ServerResponse;
  * The request scoped dependencies are automatically detected and a
  * BeanFactory2 implementation is generated instead of singleton di.
  */
-@Controller
+@Singleton
 public class BControllerResOnly {
 
   final AService service;

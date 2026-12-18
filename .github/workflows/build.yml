@@ -34,9 +34,9 @@ jobs:
         path: |
           ~/.m2/repository
           !~/.m2/repository/io/avaje
-        key: build-${{ env.cache-name }}-${{ matrix.os }}-${{ matrix.java_version }}-${{ hashFiles('**/pom.xml') }}
+        key: ${{ env.cache-name }}-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
         restore-keys: |
-          build-${{ env.cache-name }}-${{ matrix.os }}-${{ matrix.java_version }}-
+          ${{ env.cache-name }}-${{ runner.os }}-
     - name: Maven version
       run: mvn --version
     - name: Build with Maven
